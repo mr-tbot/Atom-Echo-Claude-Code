@@ -1,0 +1,37 @@
+# --- TBOT agent system ---
+.agent/
+creds.md
+creds.md.enc
+change-these-keys.md
+*.bak
+
+# Common secret files
+.env
+.env.*
+*.pem
+*.key
+secrets.h
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# PlatformIO
+.pio/
+firmware/.vscode/
+
+# Node / VSCode extension
+node_modules/
+vscode-extension/out/
+vscode-extension/dist/
+*.vsix
+
+# Misc
+*.log
+.DS_Store
+release-assets/

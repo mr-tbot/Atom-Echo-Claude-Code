@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atom-echo-claude"
+version = "1.0.0"
+description = "Daemon bridging an M5Stack Atom Echo to Claude Code: wireless mic, push-to-talk trigger, and completion chimes"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "mr-tbot" }]
+dependencies = [
+    "aiohttp>=3.9",
+    "sounddevice>=0.4.6",
+    "zeroconf>=0.132",
+    "pyserial>=3.5",
+    "tomlkit>=0.12",
+]
+
+[project.optional-dependencies]
+keystroke = ["pynput>=1.7"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+atomecho = "atomecho.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["atomecho*"]

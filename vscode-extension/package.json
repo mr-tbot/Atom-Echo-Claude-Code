@@ -1,0 +1,168 @@
+{
+  "name": "atom-echo-claude",
+  "displayName": "Atom Echo Claude Link",
+  "description": "Use an M5Stack Atom Echo as a wireless push-to-talk mic and notification chime for Claude Code",
+  "version": "1.1.0",
+  "publisher": "mr-tbot",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "voice",
+    "m5stack",
+    "atom echo",
+    "push-to-talk"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "atomEcho.connect",
+        "title": "Atom Echo: Connect to Daemon"
+      },
+      {
+        "command": "atomEcho.disconnect",
+        "title": "Atom Echo: Disconnect"
+      },
+      {
+        "command": "atomEcho.toggleVoice",
+        "title": "Atom Echo: Toggle Voice Streaming"
+      },
+      {
+        "command": "atomEcho.testChime",
+        "title": "Atom Echo: Test Chime"
+      },
+      {
+        "command": "atomEcho.startDaemon",
+        "title": "Atom Echo: Start Daemon"
+      },
+      {
+        "command": "atomEcho.menu",
+        "title": "Atom Echo: Menu"
+      },
+      {
+        "command": "atomEcho.showLogs",
+        "title": "Atom Echo: Show Logs"
+      },
+      {
+        "command": "atomEcho.openDaemonConfig",
+        "title": "Atom Echo: Open Daemon Config (config.toml)"
+      },
+      {
+        "command": "atomEcho.daemonSettings",
+        "title": "Atom Echo: Daemon Settings (All Options)"
+      },
+      {
+        "command": "atomEcho.provisionDevice",
+        "title": "Atom Echo: Provision Device (USB)"
+      }
+    ],
+    "configuration": {
+      "title": "Atom Echo Claude Link",
+      "properties": {
+        "atomEcho.daemonUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:17846",
+          "description": "Base URL of the atomecho daemon API. Local: http://127.0.0.1:17846. Remote (LAN/VPN/Tailscale): http://<daemon-host>:17846 \u2014 set network.api_bind=0.0.0.0 on the daemon and put its network.api_token into atomEcho.apiToken.",
+          "scope": "machine"
+        },
+        "atomEcho.autoConnect": {
+          "type": "boolean",
+          "default": true,
+          "description": "Connect to the daemon automatically on startup and keep retrying."
+        },
+        "atomEcho.autoStartDaemon": {
+          "type": "boolean",
+          "default": true,
+          "description": "If the daemon is not reachable, spawn it automatically.",
+          "scope": "machine"
+        },
+        "atomEcho.daemonCommand": {
+          "type": "string",
+          "default": "atomecho",
+          "description": "Command used to spawn the daemon (`<command> run`). Point at a venv binary if needed.",
+          "scope": "machine"
+        },
+        "atomEcho.trigger.action": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "terminalCtrlD",
+            "command",
+            "none"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Run the dictation command (claude-vscode.toggleDictation or trigger.commandId); fall back to Ctrl+D into the Claude terminal",
+            "Always focus the Claude Code terminal and send Ctrl+D (voice mode toggle)",
+            "Always execute atomEcho.trigger.commandId",
+            "Do nothing in VSCode (device still toggles the wireless mic)"
+          ],
+          "description": "What a short button press does in VSCode."
+        },
+        "atomEcho.trigger.commandId": {
+          "type": "string",
+          "default": "",
+          "description": "VSCode command id for the voice trigger. Empty = claude-vscode.toggleDictation (Claude Code voice mode)."
+        },
+        "atomEcho.trigger.longPress": {
+          "type": "string",
+          "enum": [
+            "send",
+            "escape",
+            "command",
+            "none"
+          ],
+          "default": "send",
+          "description": "Long press (1.5 s): send the prompt (stop dictation + submit), send Escape to the Claude terminal, run a command, or nothing."
+        },
+        "atomEcho.trigger.longPressCommandId": {
+          "type": "string",
+          "default": "",
+          "description": "VSCode command id for long press when set to 'command'."
+        },
+        "atomEcho.statusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Atom Echo status bar item."
+        },
+        "atomEcho.apiToken": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Daemon network.api_token \u2014 required when connecting to a remote daemon (sent as X-AtomEcho-Token)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@types/ws": "^8.5.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mr-tbot/Atom-Echo-Claude-Code"
+  }
+}
